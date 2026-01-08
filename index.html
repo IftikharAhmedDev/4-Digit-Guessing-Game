@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>4-Digit Guessing Game</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="/static/script.js" defer></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="glow">4-Digit Guessing Game</h1>
+
+        {% if not mode %}
+        <!-- Choose Mode -->
+        <div class="mode-buttons">
+            <form method="POST">
+                <button name="action" value="comp" class="btn-comp">User vs Computer</button>
+                <button name="action" value="user" class="btn-user">User vs User</button>
+            </form>
+        </div>
+        {% else %}
+        <div class="card">
+            {% if stage == "set_secret" %}
+            <p class="prompt">Player 1: Enter 4-digit secret number:</p>
+            {% else %}
+            {% if mode == "user" %}
+            <p class="prompt">Player 2: Guess the number</p>
+            {% else %}
+            <p class="prompt">Enter your guess:</p>
+            <p class="attempts">Attempts Left: <span>{{ attempts }}</span></p>
+            {% endif %}
+            {% endif %}
+
+            <form method="POST" class="guess-form">
+                <input type="text" name="guess" maxlength="4" placeholder="Enter 4 digits" required {% if
+                    stage=="set_secret" %} autocomplete="off" {% endif %}>
+                <button type="submit">Submit</button>
+            </form>
+
+            {% if message %}
+            <p class="message">{{ message }}</p>
+            {% endif %}
+            <form method="GET" style="margin-top:15px;">
+                <button type="submit" class="restart-btn">Restart</button>
+            </form>
+        </div>
+
+        <div class="history">
+            <h2>History</h2>
+            <ul>
+                {% for item in history %}
+                <li class="fade-in">{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>
